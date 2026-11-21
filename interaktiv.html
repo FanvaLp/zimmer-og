@@ -1809,7 +1809,10 @@ var popCat=null;
 function popFill(){if(!popCat)return;var n=popNorm(popCat),nm='',items=[];CATS.forEach(function(c){if(c[0]===n)nm=c[1];});
   var pv=pinned[n];pinned[n]=true;labels.forEach(function(l){if(popNorm(l.cat)!==n)return;if(l.br&&typeof seBr!=='undefined'&&l.br!==seBr)return;var ok=true;try{ok=isVis(l.cat);}catch(e){}if(!ok)return;var t=l.el.textContent;if(t&&items.indexOf(t)<0)items.push(t);});pinned[n]=pv;
   if(!items.length){popClose();return;}
-  dimPop.querySelector('h4').textContent=nm||popCat;var ul=dimPop.querySelector('ul');ul.innerHTML='';items.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});dimPop.style.display='block';}
+  var BM={schrank:'IKEA PAX',sideboard:'IKEA BESTÅ',sofa:'IKEA SÖRVALLEN',bett:'IKEA SÖRVALLEN (ausgeklappt)',couchtisch:'IKEA LACK',hocker:'IKEA SÖRVALLEN',nacken:'IKEA SÖRVALLEN',konsole:'VASAGLE',beam:'Bose Smart Soundbar 600',rear:'Bose Surround Speaker + Ständer UFS-20 II',led:'Nanoleaf Hexagons',tvled:'Philips Hue Flux',sofaled:'Philips Hue Play Lightbar'},bm=BM[n]||'';
+  if(popCat==='sideboardT')bm='IKEA TONSTAD';if(popCat==='tp2')bm='Kaufland ETON';else if(n==='teppich')bm='IKEA STOENSE';
+  if(n==='tv'){items.forEach(function(t){if(!bm&&t.indexOf('Fernseher ')===0){var m=t.split(' · ')[0].replace(/^Fernseher /,'');bm=/^\d+"$/.test(m)?m+' (Modell noch offen)':m;}});}
+  dimPop.querySelector('h4').textContent=(nm||popCat)+(bm?' – '+bm:'');var ul=dimPop.querySelector('ul');ul.innerHTML='';items.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});dimPop.style.display='block';}
 function popShow(k){popCat=k;requestAnimationFrame(function(){requestAnimationFrame(popFill);});}
 setInterval(function(){if(popCat&&dimPop.style.display==='block')popFill();},500);
 var pkB={Ein:document.getElementById('pkOn'),Aus:document.getElementById('pkOff')};
