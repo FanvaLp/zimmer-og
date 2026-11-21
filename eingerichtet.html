@@ -1825,7 +1825,7 @@ canvas.addEventListener('pointerleave',function(){hoverCat=null;});
 function hotFront(){function va(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}var hits=ray.intersectObjects(room.children,true);for(var i=0;i<hits.length;i++){var o=hits[i].object;if(!o.isMesh||!va(o))continue;if(o.userData&&o.userData.hot)return true;if(o.userData&&o.userData.noPick)continue;return false;}return false;}
 canvas.addEventListener('pointerdown',function(e){downXY=[e.clientX,e.clientY];});
 canvas.addEventListener('pointerup',function(e){
-  if(downXY&&Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])<6){if(!measureOn&&!cmpOn&&hoverOn){var k=pick(e);if(k&&!hotFront()){pinned[k]=!pinned[k];sync();if(popOn)popShow(k);}else if(!k)popClose();}}
+  if(downXY&&Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])<6){if(!measureOn&&!cmpOn){var k=pick(e);if(k&&!hotFront()){if(hoverOn){pinned[k]=!pinned[k];sync();}if(popOn)popShow(k);}else if(!k)popClose();}}
   downXY=null;if(e.pointerType==='touch')hoverCat=null;});
 (function(){var hd=null;function va(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}
 canvas.addEventListener('pointerdown',function(e){hd=[e.clientX,e.clientY];});
