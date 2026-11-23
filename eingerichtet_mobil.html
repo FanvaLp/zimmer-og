@@ -106,6 +106,8 @@ footer{grid-column:1/-1;grid-row:2}
 <div class="sec">Licht</div>
 <div class="grp"><span class="lab">Raumlicht</span><div class="seg"><button id="ceilB" class="on" title="Deckenlicht An/Aus (Aus = Raum dunkel, wie bei Nacht)">Deckenlicht</button><button id="nightB" title="Raum dunkel: nur Nanoleaf, TV-LED, Schreibtischlicht (PC und Lautsprecher-LEDs) leuchten, alles einzeln schaltbar">Nacht</button></div></div>
 <div class="lhint">Lichter einzeln schalten und dimmen – am Tag werden sie vom Deckenlicht überstrahlt, im Nachtmodus (oben „Nacht“) sieht man sie am besten</div>
+<div class="grp lrow" style="flex-wrap:wrap;gap:6px 8px"><span class="lab">Szenen</span><div class="seg" style="display:inline-flex;flex-wrap:wrap;max-width:100%"><button id="scFilm" title="Film: Deckenlicht aus, TV-LED 25 %, Sofa-Licht 15 %, übrige Lichter aus">Film</button><button id="scZock" title="Zocken: Deckenlicht aus, TV-LED 35 %, Schreibtischlicht und Nanoleaf an, Sofa-Licht aus">Zocken</button><button id="scKons" title="Konsolenabend: wie Zocken, dazu das Konsolen-Licht (nur wenn die Konsolen eingeblendet sind)">Konsolenabend</button><button id="scBes" title="Besuch: Deckenlicht an, LEDs dezent (TV-LED 20 %, Sofa-Licht 20 %, Nanoleaf an)">Besuch</button><button id="scPutz" title="Putzen: Deckenlicht an, alle LEDs aus">Putzen</button><button id="scAus" title="Alles aus: Deckenlicht, alle LEDs, Schreibtischlicht und TV-Bild aus">Alles aus</button></div></div>
+<div id="scInfo" class="lhint" style="min-height:1em"></div>
 <div class="grp lrow"><span class="lab">TV-LED-Streifen</span><div class="seg"><button id="tvledB" class="on" title="LED-Streifen Philips Hue Flux (5 m) hinter dem Fernseher">Ein/Aus</button></div><div class="lmw"><input id="lmRT" type="range" min="0" max="100" step="5" value="50" aria-label="Helligkeit LED-Streifen hinter dem Fernseher"><span id="lmVT" class="lmv">50 %</span></div></div>
 <div class="grp lrow"><span class="lab">Sofa-Licht</span><div class="seg"><button id="sofaledB" class="on" title="Philips Hue Play Lightbar (2 Stück) auf dem Boden hinter dem Sofa">Ein/Aus</button></div><div class="lmw"><input id="lmR" type="range" min="0" max="100" step="5" value="50" aria-label="Helligkeit Sofa-Licht (Hue Lightbars hinter dem Sofa)"><span id="lmV" class="lmv">50 %</span></div></div>
 <div class="grp lrow" id="konsLedRow" style="opacity:.45"><span class="lab">Konsolen-Licht</span><div class="seg"><button id="konsledB" class="on" title="Philips Hue Flux UltraBright 3 m (2900 lm) auf der Rückseite der drei Konsolen, leuchtet die Schräge an (nur sichtbar, wenn die Konsolen eingeblendet sind)">Ein/Aus</button></div><div class="lmw"><input id="lmRK" type="range" min="0" max="100" step="5" value="50" aria-label="Helligkeit Konsolen-Licht (Hue Flux 3 m hinter den Konsolen)"><span id="lmVK" class="lmv">50 %</span></div></div>
@@ -144,6 +146,19 @@ footer{grid-column:1/-1;grid-row:2}
 <div class="grp"><span class="lab" style="flex:0 0 auto">Boxen hinten</span><div class="seg"><button id="spOff" class="on">Aus</button><button id="spOn" title="Die zwei Bose Surround Speakers montiert auf den Bose-Ständern UFS-20 II hinter dem Sofa ein- oder ausblenden (Ständer ca. 96,5 cm hoch)">Auf Ständern</button></div></div>
 <div class="grp"><span class="lab" style="flex:0 0 auto">Sitzplätze</span><div class="seg"><button id="spM1" class="on" title="Wer sitzt auf dem Sofa? Platz 1 = Récamiere (dein Platz mit Nackenpolster), Platz 2 = Mitte, Platz 3 = letzter Platz Richtung Schreibtisch. Die Box zur Sofa-Mitte rückt dann weiter nach außen, beide Boxen richten sich auf die Mitte der besetzten Plätze aus (höchstens 55°).">Nur Platz 1</button><button id="spM2" title="Wer sitzt auf dem Sofa? Platz 1 = Récamiere (dein Platz mit Nackenpolster), Platz 2 = Mitte, Platz 3 = letzter Platz Richtung Schreibtisch. Die Box zur Sofa-Mitte rückt dann weiter nach außen, beide Boxen richten sich auf die Mitte der besetzten Plätze aus (höchstens 55°).">+ Platz 2</button><button id="spM3" title="Wer sitzt auf dem Sofa? Platz 1 = Récamiere (dein Platz mit Nackenpolster), Platz 2 = Mitte, Platz 3 = letzter Platz Richtung Schreibtisch. Die Box zur Sofa-Mitte rückt dann weiter nach außen, beide Boxen richten sich auf die Mitte der besetzten Plätze aus (höchstens 55°).">+ Platz 2 und 3</button></div></div>
 <div id="snHint" style="display:none;color:#8a8a8a;font-size:11px;line-height:1.35;margin:-2px 0 4px"></div>
+<div class="sec">Prüfen: passt es?</div>
+<div id="chkBox" style="font-size:12px;line-height:1.45;margin:2px 0 6px"></div>
+<div class="sec">Tageslicht &amp; Rollos</div>
+<div class="grp lrow" style="flex-wrap:wrap;gap:6px 8px"><span class="lab">Rollo groß</span><div class="seg" style="display:inline-flex"><button id="rgUp" class="on" title="Rollo am großen Fenster (Fensterwand) ganz hoch">Hoch</button><button id="rgHalf" title="Rollo zur Hälfte unten">Halb</button><button id="rgDn" title="Rollo ganz unten">Runter</button></div><div class="lmw"><input id="rgS" type="range" min="0" max="100" step="5" value="0" aria-label="Rollo großes Fenster"><span id="rgV" class="lmv">oben</span></div></div>
+<div class="grp lrow" style="flex-wrap:wrap;gap:6px 8px"><span class="lab">Rollo klein</span><div class="seg" style="display:inline-flex"><button id="rkUp" class="on" title="Rollo am kleinen Fenster (Schrägenwand) ganz hoch">Hoch</button><button id="rkHalf" title="Rollo zur Hälfte unten">Halb</button><button id="rkDn" title="Rollo ganz unten">Runter</button></div><div class="lmw"><input id="rkS" type="range" min="0" max="100" step="5" value="0" aria-label="Rollo kleines Fenster"><span id="rkV" class="lmv">oben</span></div></div>
+<div class="grp lrow" style="gap:6px 8px"><span class="lab">Beide Rollos</span><div class="seg"><button id="rbUp" title="Beide Rollos hoch">Hoch</button><button id="rbDn" title="Beide Rollos runter">Runter</button></div></div>
+<div class="grp lrow" style="flex-wrap:wrap;gap:6px 8px"><span class="lab">Fenster zeigt nach</span><div class="seg" style="display:inline-flex"><button id="cpN" title="Das große Fenster blickt nach Norden">N</button><button id="cpO" title="Das große Fenster blickt nach Osten">O</button><button id="cpS" class="on" title="Das große Fenster blickt nach Süden">S</button><button id="cpW" title="Das große Fenster blickt nach Westen">W</button></div></div>
+<div class="grp lrow" style="flex-wrap:wrap;gap:6px 8px"><span class="lab">Jahreszeit</span><div class="seg" style="display:inline-flex;flex-wrap:wrap"><button id="seNow" class="on" title="Heutiges Datum">Heute</button><button id="seWin" title="21. Dezember">Winter</button><button id="seFru" title="21. März / 23. September">Frühling/Herbst</button><button id="seSom" title="21. Juni">Sommer</button></div></div>
+<div class="grp lrow" style="gap:6px 8px"><span class="lab">Uhrzeit</span><div class="lmw"><input id="tdS" type="range" min="5" max="22" step="0.25" value="14" aria-label="Uhrzeit"><span id="tdV" class="lmv">14:00</span></div></div>
+<div class="grp lrow" style="gap:6px 8px"><span class="lab">Sonne</span><div class="seg"><button id="sunOff" class="on" title="Sonnenlichtfleck ausblenden">Aus</button><button id="sunOn" title="Zeigt, wo die Sonne durch die Fenster auf Boden und Wand fällt (ohne Möbelschatten)">Lichtfleck</button></div></div>
+<div class="grp lrow" style="flex-wrap:wrap;gap:6px 8px"><span class="lab">Spiegelung im TV</span><div class="seg" style="display:inline-flex;flex-wrap:wrap"><button id="rfOff" class="on" title="Keine Spiegelung auf dem Bild anzeigen">Aus</button><button id="rf0" title="Sitzplatz links (Richtung PC)">Links</button><button id="rf1" title="Sitzplatz Mitte">Mitte</button><button id="rf2" title="Sitzplatz L-Stück (Récamiere)">L-Stück</button></div></div>
+<div id="sunInfo" style="font-size:12px;line-height:1.45;margin:2px 0 2px"></div>
+<div class="lhint">Weiß = hier spiegelt sich ein Fenster, orange = Sonne spiegelt sich oder scheint aufs Bild. Möbel und Personen sind nicht berücksichtigt; die Himmelsrichtung musst du einstellen (ich kenne sie nicht).</div>
 <div class="sec">Öffnen &amp; Zubehör</div>
 <div class="grp"><span class="lab">Öffnen / Schließen</span><div class="seg"><button id="lidB" title="Sofa-Stauraum (Récamiere) öffnen / schließen – nur im Sitzmodus">Sofa-Klappe öffnen</button><button id="paxB" title="Schranktüren öffnen / schließen">Schranktüren öffnen</button><button id="sbB" title="Sideboard-Türen (BESTÅ) öffnen / schließen">Sideboard-Türen öffnen</button><button id="ksB" title="Spielkonsolen-Fach: öffnet nur die mittlere Sideboard-Tür, nimmt den Boden raus und zeigt PS5 Pro (liegend, mit Controller-Ständer) und Switch 2 im Dock, beide eingeschaltet. Größen geschätzt; nur beim BESTÅ">Spielkonsolen-Fach öffnen</button><button id="hkB" title="Hocker-Deckel öffnen / schließen (blendet den Hocker bei Bedarf ein; nicht bei ausgeklapptem Bett)">Hocker-Deckel öffnen</button></div></div>
 <div class="grp"><span class="lab">Zubehör</span><div class="seg"><button id="cableB" class="on" title="Steckdose hinten an der Fensterwand, Kabelkanal an der Fußleiste und Ladekabel zur Ecke des Sofas (Lage geschätzt)">Steckdose &amp; Kabel</button></div></div>
@@ -2132,6 +2147,199 @@ function loop(){
   if(measAnchor){var mp=measAnchor.clone().project(cam);measLbl.style.display=(mp.z<1)?'block':'none';measLbl.style.left=((mp.x+1)/2*w)+'px';measLbl.style.top=((1-mp.y)/2*h-14)+'px';}
   requestAnimationFrame(loop);
 }
+// ---- Neu: Prüfung (Gewicht, Soundbar), Tageslicht, Rollos, Sonne, Spiegelung, Lichtszenen ----
+(function(){
+var $=function(i){return document.getElementById(i);};
+function fm(n,d){return n.toFixed(d===undefined?1:d).replace('.',',');}
+var touched=false;
+/* ---------- Rollos (Rollladen außen vor dem Glas, fahren von oben nach unten) ---------- */
+function mkTex(){var c=document.createElement('canvas');c.width=8;c.height=16;var g=c.getContext('2d');g.fillStyle='#d9d5cc';g.fillRect(0,0,8,16);g.fillStyle='#b4afa4';g.fillRect(0,13,8,3);var t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;return t;}
+function mkBlind(big){
+  var w=big?eWin:sWin,len=w.u1-w.u0,tex=mkTex();
+  var geo=big?new THREE.BoxGeometry(0.012,1,len):new THREE.BoxGeometry(len,1,0.012);
+  var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:tex,color:0xffffff}));
+  m.visible=false;m.userData.rollo=true;m.userData.noPick=true;room.add(m);
+  return {m:m,tex:tex,big:big,w:w,hh:(w.v1-w.v0)+0.03,cur:0,tar:0};
+}
+function place(b){
+  var cov=b.cur*b.hh;if(cov<0.004){b.m.visible=false;return;}
+  b.m.visible=true;b.m.scale.y=cov;b.tex.repeat.set(1,Math.max(1,cov/0.055));
+  var zc=b.w.v1+0.015-cov/2,um=(b.w.u0+b.w.u1)/2;
+  b.m.position.copy(b.big?P(W+WD+0.02,um,zc):P(um,D+WS+0.02,zc));
+}
+var BL={g:mkBlind(true),k:mkBlind(false)},anim=false;
+function zTop(b){return Math.min(b.w.v1,b.w.v1+0.015-b.cur*b.hh);}
+function tick(){var mv=false;[BL.g,BL.k].forEach(function(b){var d=b.tar-b.cur;if(Math.abs(d)>0.004){b.cur+=d*0.2;mv=true;}else b.cur=b.tar;place(b);});dayUpdate();if(mv)requestAnimationFrame(tick);else{anim=false;recalc();}}
+function go(){if(!anim){anim=true;requestAnimationFrame(tick);}}
+function setR(k,r){BL[k].tar=Math.max(0,Math.min(1,r));touched=true;ui();go();}
+function rTxt(r){return r<0.03?'oben':r>0.97?'unten':Math.round(r*100)+' % unten';}
+/* ---------- Sonne (Weimar/Lahn, Hessen: 50,7° N, 8,5° O) ---------- */
+var LAT=50.7*Math.PI/180,LON=8.5,COMP={N:0,O:90,S:180,W:270},compK='S',seas='now',hour=14,sunOn=false,rfSeat=-1;
+function dstOn(d){var y=d.getFullYear();function ls(m){var x=new Date(Date.UTC(y,m+1,0));x.setUTCDate(x.getUTCDate()-x.getUTCDay());return x.getTime();}
+  var t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),12);return t>=ls(2)&&t<ls(9);}
+function dateFor(){var n=new Date();
+  if(seas==='win')return {doy:355,dst:false,nm:'21. Dezember'};if(seas==='fru')return {doy:80,dst:false,nm:'21. März'};if(seas==='som')return {doy:172,dst:true,nm:'21. Juni'};
+  var s=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return {doy:Math.round((s-Date.UTC(n.getFullYear(),0,0))/864e5),dst:dstOn(n),nm:'heute'};}
+function sunVec(){
+  var d=dateFor(),dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+d.doy)/365),sol=hour-(d.dst?2:1)+LON/15,om=(sol-12)*15*Math.PI/180;
+  var sh=Math.sin(LAT)*Math.sin(dec)+Math.cos(LAT)*Math.cos(dec)*Math.cos(om),h=Math.asin(Math.max(-1,Math.min(1,sh))),ch=Math.cos(h);
+  var ca=Math.max(-1,Math.min(1,(Math.sin(dec)-sh*Math.sin(LAT))/(ch*Math.cos(LAT)+1e-9))),az=Math.acos(ca);if(om>0)az=2*Math.PI-az;
+  var rel=COMP[compK]*Math.PI/180-az;   // Winkel von der Fenster-Außenrichtung (+x) zur Sonne
+  return {x:Math.cos(rel)*ch,y:Math.sin(rel)*ch,z:Math.sin(h),h:h,az:az,nm:d.nm};}
+function azName(a){var n=['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'];return n[Math.round(a*180/Math.PI/22.5)%16];}
+function openDay(){var sv=sunVec(),dl_=Math.max(0,Math.min(1,Math.sin(sv.h)/0.35));return dl_*(1.77*(1-BL.g.cur)+0.88*(1-BL.k.cur))/2.65;}
+function dayUpdate(){if(!touched||nightOn)return;var k=0.6+0.4*openDay();hemi.intensity=0.95*k;dl.intensity=0.45*k;}
+if(typeof setNight==='function'){var _sn=setNight;setNight=function(on){_sn(on);dayUpdate();};}
+/* ---------- Sonnenlichtfleck auf Boden und Wand ---------- */
+var sunMs=[];
+function hp(poly,ax,v,keepGreater){var o=[];for(var i=0;i<poly.length;i++){var a=poly[i],b=poly[(i+1)%poly.length],ia=keepGreater?a[ax]>=v:a[ax]<=v,ib=keepGreater?b[ax]>=v:b[ax]<=v;
+  if(ia)o.push(a);if(ia!==ib){var t=(v-a[ax])/(b[ax]-a[ax]),p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];o.push(p);}}return o;}
+function clipR(poly,x0,x1,y0,y1){poly=hp(poly,0,x0,true);if(!poly.length)return poly;poly=hp(poly,0,x1,false);if(!poly.length)return poly;poly=hp(poly,1,y0,true);if(!poly.length)return poly;return hp(poly,1,y1,false);}
+function polyMesh(pts3,color,op){var v=[];for(var i=1;i<pts3.length-1;i++){[pts3[0],pts3[i],pts3[i+1]].forEach(function(p){v.push.apply(v,P(p[0],p[1],p[2]).toArray());});}
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+  var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}));m.userData.noPick=true;room.add(m);sunMs.push(m);}
+function clearSun(){sunMs.forEach(function(m){room.remove(m);});sunMs=[];}
+function sunPatches(){
+  clearSun();if(!sunOn)return {big:false,small:false,floor:false,wall:false};
+  var s=sunVec(),r={big:false,small:false,floor:false,wall:false};
+  if(s.z<=0.02)return r;
+  var zb=zTop(BL.g),zk=zTop(BL.k),col=0xffd24a,op=0.45;
+  if(s.x>0.02&&zb>eWin.v0+0.01){r.big=true;
+    var c=[[eWin.u0,eWin.v0],[eWin.u1,eWin.v0],[eWin.u1,zb],[eWin.u0,zb]];
+    var fl=c.map(function(p){var t=p[1]/s.z;return [W-s.x*t,p[0]-s.y*t];}),fc=clipR(fl,0,W,0,D);
+    if(fc.length>2){r.floor=true;polyMesh(fc.map(function(p){return [p[0],p[1],0.02];}),col,op);}
+    var wl=c.map(function(p){var t=W/s.x;return [p[0]-s.y*t,p[1]-s.z*t];}),wc=clipR(wl,0,D,0,H);
+    if(wc.length>2){r.wall=true;polyMesh(wc.map(function(p){return [0.012,p[0],p[1]];}),col,op);}}
+  if(s.y>0.02&&zk>sWin.v0+0.01){r.small=true;
+    var c2=[[sWin.u0,sWin.v0],[sWin.u1,sWin.v0],[sWin.u1,zk],[sWin.u0,zk]];
+    var fl2=c2.map(function(p){var t=p[1]/s.z;return [p[0]-s.x*t,D-s.y*t];}),fc2=clipR(fl2,0,W,0,D);
+    if(fc2.length>2){r.floor=true;polyMesh(fc2.map(function(p){return [p[0],p[1],0.02];}),col,op);}
+    var wl2=c2.map(function(p){var t=D/s.y;return [p[0]-s.x*t,p[1]-s.z*t];}),wc2=clipR(wl2,0,W,0,H);
+    if(wc2.length>2){r.wall=true;polyMesh(wc2.map(function(p){return [p[0],0.012,p[1]];}),col,op);}}
+  return r;}
+/* ---------- Spiegelung des Fensters im Fernseher ---------- */
+var SEAT=[[2.23,2.69],[3.04,2.69],[3.85,2.69]],EYE=1.25,SEATN=['Links','Mitte','L-Stück'],GN=48,GM=27;
+function curScr(){for(var i=0;i<scrM.length;i++){var m=scrM[i].mesh;if(m&&m.visible)return m;}return null;}
+function inBig(x,y,z,zt){return y>=eWin.u0&&y<=eWin.u1&&z>=eWin.v0&&z<=zt;}
+function inSmall(x,y,z,zt){return x>=sWin.u0&&x<=sWin.u1&&z>=sWin.v0&&z<=zt;}
+function reflect(si,scr){
+  var g=scr.geometry.parameters,w=g.width,h=g.height,cx=scr.position.x,cy=scr.position.z,cz=scr.position.y;
+  var ex=SEAT[si][0],ey=SEAT[si][1],sv=sunVec(),up=sv.z>0.02,zb=zTop(BL.g),zk=zTop(BL.k),cs=Math.cos(6*Math.PI/180);
+  var o={win:0,sun:0,dir:0,n:GN*GM,cells:new Uint8Array(GN*GM)};
+  for(var j=0;j<GM;j++)for(var i=0;i<GN;i++){
+    var Sx=cx+((i+0.5)/GN-0.5)*w,Sy=cy,Sz=cz+(0.5-(j+0.5)/GM)*h,dx=Sx-ex,dy=Sy-ey,dz=Sz-EYE,L=Math.sqrt(dx*dx+dy*dy+dz*dz);
+    dx/=L;dy/=L;dz/=L;var rx=dx,ry=-dy,rz=dz,hit=false;
+    if(rx>1e-6){var t1=(W-Sx)/rx,t2=(W+WD-Sx)/rx;if(inBig(W,Sy+ry*t1,Sz+rz*t1,zb)&&inBig(W,Sy+ry*t2,Sz+rz*t2,zb))hit=true;}
+    if(!hit&&ry>1e-6){var u1=(D-Sy)/ry,u2=(D+WS-Sy)/ry;if(inSmall(Sx+rx*u1,D,Sz+rz*u1,zk)&&inSmall(Sx+rx*u2,D,Sz+rz*u2,zk))hit=true;}
+    var c=0;
+    if(hit){o.win++;c=1;if(up&&rx*sv.x+ry*sv.y+rz*sv.z>cs){o.sun++;c=2;}}
+    if(up&&sv.y>1e-6){var d3=false;
+      if(sv.x>1e-6){var a1=(W-Sx)/sv.x,a2=(W+WD-Sx)/sv.x;if(inBig(W,Sy+sv.y*a1,Sz+sv.z*a1,zb)&&inBig(W,Sy+sv.y*a2,Sz+sv.z*a2,zb))d3=true;}
+      if(!d3){var b1=(D-Sy)/sv.y,b2=(D+WS-Sy)/sv.y;if(inSmall(Sx+sv.x*b1,D,Sz+sv.z*b1,zk)&&inSmall(Sx+sv.x*b2,D,Sz+sv.z*b2,zk))d3=true;}
+      if(d3){o.dir++;if(c!==2)c=3;}}
+    o.cells[j*GN+i]=c;}
+  return o;}
+var ov=null,ovTex=null,ovCv=null;
+function mkOv(){ovCv=document.createElement('canvas');ovCv.width=GN;ovCv.height=GM;ovTex=new THREE.CanvasTexture(ovCv);
+  ov=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:ovTex,transparent:true,depthWrite:false}));ov.userData.noPick=true;ov.visible=false;}
+function drawOv(scr,res){
+  if(!ov)mkOv();
+  if(!scr||!res){ov.visible=false;return;}
+  var g=scr.geometry.parameters;if(ov.parent!==scr)scr.add(ov);
+  ov.scale.set(g.width,g.height,1);ov.position.set(0,0,g.depth/2+0.0008);
+  var cx=ovCv.getContext('2d'),im=cx.createImageData(GN,GM),col=[[0,0,0,0],[255,255,255,120],[255,165,30,200],[255,205,90,175]];
+  for(var k=0;k<res.cells.length;k++){var c=col[res.cells[k]];im.data[k*4]=c[0];im.data[k*4+1]=c[1];im.data[k*4+2]=c[2];im.data[k*4+3]=c[3];}
+  cx.putImageData(im,0,0);ovTex.needsUpdate=true;ov.visible=true;}
+function recalc(){
+  var scr=curScr(),sv=sunVec(),pr=sunPatches(),t='';
+  var hh=Math.floor(hour),mm=Math.round((hour-hh)*60);
+  t+='<b>Sonne</b> ('+sv.nm+', '+hh+':'+(mm<10?'0':'')+mm+' Uhr): Höhe '+Math.round(sv.h*180/Math.PI)+'°, Richtung '+azName(sv.az)+'. ';
+  if(sv.z<=0.02)t+='Die Sonne ist nicht über dem Horizont.';
+  else{var en=[];if(sv.x>0.02&&zTop(BL.g)>eWin.v0+0.01)en.push('große Fenster');if(sv.y>0.02&&zTop(BL.k)>sWin.v0+0.01)en.push('kleine Fenster');
+    t+=en.length?'Sie scheint durch das '+en.join(' und das ')+'.':'Sie scheint nicht ins Zimmer (andere Seite oder Rollo zu).';
+    if(sunOn&&en.length)t+=' '+(pr.floor?'Lichtfleck auf dem Boden':'')+(pr.floor&&pr.wall?' und ':'')+(pr.wall?'an der Wand':'')+(!pr.floor&&!pr.wall?'Der Lichtfleck liegt außerhalb des Raums.':'.');}
+  if(!scr)t+='<br>Fernseher ist ausgeblendet, keine Spiegelungsrechnung.';
+  else{t+='<br><b>Spiegelung im Fernseher</b> (Anteil der Bildfläche):';
+    var res=[0,1,2].map(function(i){return reflect(i,scr);});
+    res.forEach(function(r,i){t+='<br>'+SEATN[i]+': Fenster '+Math.round(100*r.win/r.n)+' %'+(r.sun?', Sonne im Fenster '+Math.round(100*r.sun/r.n)+' %':'')+(r.dir?', Sonne direkt auf dem Bild '+Math.round(100*r.dir/r.n)+' %':'');});
+    drawOv(scr,rfSeat>=0?res[rfSeat]:null);
+    if(window.__wm&&window.__wmt)t+='<br><i>Die Neigung der Wandhalterung ist hier nicht eingerechnet.</i>';}
+  if(!scr&&ov)ov.visible=false;
+  $('sunInfo').innerHTML=t;}
+/* ---------- Bedienung Tageslicht ---------- */
+function ui(){
+  ['g','k'].forEach(function(k){var id=k==='g'?'rg':'rk',r=BL[k].tar;$(id+'S').value=Math.round(r*100);$(id+'V').textContent=rTxt(r);
+    $(id+'Up').classList.toggle('on',r<0.03);$(id+'Half').classList.toggle('on',r>=0.4&&r<=0.6);$(id+'Dn').classList.toggle('on',r>0.97);});
+  ['N','O','S','W'].forEach(function(c){$('cp'+c).classList.toggle('on',compK===c);});
+  [['seNow','now'],['seWin','win'],['seFru','fru'],['seSom','som']].forEach(function(a){$(a[0]).classList.toggle('on',seas===a[1]);});
+  var hh=Math.floor(hour),mm=Math.round((hour-hh)*60);$('tdV').textContent=hh+':'+(mm<10?'0':'')+mm;
+  $('sunOff').classList.toggle('on',!sunOn);$('sunOn').classList.toggle('on',sunOn);
+  $('rfOff').classList.toggle('on',rfSeat<0);[0,1,2].forEach(function(i){$('rf'+i).classList.toggle('on',rfSeat===i);});}
+function chg(){touched=true;ui();dayUpdate();recalc();}
+[['g','rg'],['k','rk']].forEach(function(a){var k=a[0],id=a[1];
+  $(id+'Up').onclick=function(){setR(k,0);};$(id+'Half').onclick=function(){setR(k,0.5);};$(id+'Dn').onclick=function(){setR(k,1);};
+  $(id+'S').oninput=function(){setR(k,$(id+'S').value/100);};});
+$('rbUp').onclick=function(){setR('g',0);setR('k',0);};$('rbDn').onclick=function(){setR('g',1);setR('k',1);};
+['N','O','S','W'].forEach(function(c){$('cp'+c).onclick=function(){compK=c;chg();};});
+[['seNow','now'],['seWin','win'],['seFru','fru'],['seSom','som']].forEach(function(a){$(a[0]).onclick=function(){seas=a[1];chg();};});
+$('tdS').oninput=function(){hour=parseFloat($('tdS').value);chg();};
+$('sunOff').onclick=function(){sunOn=false;chg();};$('sunOn').onclick=function(){sunOn=true;chg();};
+$('rfOff').onclick=function(){rfSeat=-1;chg();};[0,1,2].forEach(function(i){$('rf'+i).onclick=function(){rfSeat=i;chg();};});
+/* ---------- Prüfung: Gewicht und Soundbar ---------- */
+var BAR={w:0.694,d:0.104,h:0.056};
+var TVK={'75':{n:'Samsung M70H 75 Zoll',kg:22},'65':{n:'Samsung M70H 65 Zoll',kg:14.5},'85':{n:'Samsung M70H 85 Zoll',kg:29.2},
+  T:{n:'TCL 75T8D',kg:24,kgO:23.4,W:TVSET.W,two:true,inner:TVSET.FW-0.05,fh:TVSET.FH,fd:TVSET.BD},
+  H:{n:'Hisense 75U7SE',kg:27.5,kgO:26,W:TVSEH.W,two:false,base:0.425,fh:0.061,fd:0.325},
+  L:{n:'LG OLED77B68LA',kg:23.3,kgO:22.9,W:TVSEL.W,two:true,inner:TVSEL.FW-0.05,fh:TVSEL.FH,fd:TVSEL.BD},
+  G:{n:'Samsung OLED S85H',kg:28.8,kgO:28.1,W:TVSEG.W,two:true,inner:TVSEG.FW-0.05,fh:TVSEG.FH,fd:TVSEG.BD,est:true}};
+function row(st,t){var c=st==='ok'?'#2e8b57':st==='warn'?'#c9811c':'#c0392b',g=st==='ok'?'✓':st==='warn'?'⚠':'✗';return '<div style="display:flex;gap:6px"><span style="color:'+c+';font-weight:700;flex:0 0 14px">'+g+'</span><span>'+t+'</span></div>';}
+var lastChk='';
+function chk(){
+  var el=$('chkBox');if(!el)return;
+  var wm=!!window.__wm&&tvSize==='S',tv=(tvSize==='S')?TVK[seBr]:TVK[tvSize],h='';
+  if(!tv){h='<i>Für dieses Modell sind keine Prüfwerte hinterlegt.</i>';}
+  else{
+    h+='<div style="font-weight:600;margin-bottom:3px">'+tv.n+'</div>';
+    var kg=wm&&tv.kgO?tv.kgO:tv.kg,lim=30;
+    if(wm){h+=row('ok','Gewicht: Wandmontage, das Sideboard trägt nur die Soundbar. Fernseher '+fm(kg)+' kg ohne Fuß an der Halterung: Tragkraft der Halterung vor dem Kauf prüfen.');}
+    else if(sbV==='T'){h+=row('warn','Gewicht: '+fm(kg)+' kg auf dem TONSTAD. Für die Tragkraft des TONSTAD habe ich keinen Wert, vor dem Kauf bei IKEA prüfen.');}
+    else{var p=kg/lim*100,st=p<=85?'ok':p<=100?'warn':'bad',col=st==='ok'?'#2e8b57':st==='warn'?'#c9811c':'#c0392b';
+      h+=row(st==='bad'?'bad':st,'Gewicht auf dem BESTÅ: '+fm(kg)+' von '+lim+' kg ('+Math.round(p)+' %), Reserve '+fm(lim-kg)+' kg'+(st==='ok'?'':st==='warn'?(p>95?': sehr knapp, kaum Reserve':': knapp'):': zu schwer')+'<div style="height:7px;border-radius:4px;background:rgba(128,128,128,.3);overflow:hidden;margin-top:3px"><div style="width:'+Math.min(100,p)+'%;height:100%;background:'+col+'"></div></div>');}
+    if(tv.W){var sw=(sbV==='T')?SBT.W:SBW;var rest=(sw-tv.W)/2;
+      h+=row(rest>=0.02?'ok':rest>=0?'warn':'bad','Breite: Fernseher '+fm(tv.W*100,0)+' cm, Sideboard '+fm(sw*100,0)+' cm ('+(rest>=0?fm(rest*100,0)+' cm Rand je Seite':'steht über')+')');}
+    if(tv.fd||wm){
+      var sd=(sbV==='T')?SBT.D:SBD;
+      if(tv.fd){
+        if(wm){var gap=0.10-BAR.h;h+=row('ok','Soundbar (Bose 600): steht frei vor der Wand-TV, Panel-Unterkante 10 cm über dem Sideboard, '+fm(gap*100)+' cm Luft über der Soundbar.');}
+        else if(tv.two){
+          h+=row(tv.inner>=BAR.w+0.04?'ok':'warn','Soundbar-Breite: passt zwischen die Füße (innen ca. '+fm(tv.inner*100,0)+' cm, Soundbar '+fm(BAR.w*100,1)+' cm)');
+          var g2=tv.fh-BAR.h;h+=row(g2>=0.008?'ok':g2>=0?'warn':'bad','Soundbar-Höhe: Panel-Unterkante '+fm(tv.fh*100)+' cm'+(tv.est?' (geschätzt)':'')+', Soundbar '+fm(BAR.h*100)+' cm → '+(g2>=0?fm(g2*100)+' cm Luft'+(g2<0.008?': knapp':''):'Soundbar verdeckt '+fm(-g2*100)+' cm vom Bild'));
+          h+=row(tv.fd<=sd?'ok':'bad','Fußtiefe: '+fm(tv.fd*100)+' cm, Sideboard '+fm(sd*100,1)+' cm tief');}
+        else{
+          h+=row('warn','Soundbar-Breite: Mittelfuß nur '+fm(tv.base*100,1)+' cm breit, die Soundbar ('+fm(BAR.w*100,1)+' cm) passt nicht dazwischen und steht vor dem Fuß.');
+          var nd=tv.fd+BAR.d;h+=row(nd<=sd?'ok':'warn','Tiefe: Fuß '+fm(tv.fd*100)+' + Soundbar '+fm(BAR.d*100)+' = '+fm(nd*100)+' cm, Sideboard '+fm(sd*100,1)+' cm'+(nd<=sd?'':': der Fuß ragt über die Rückkante, siehe Hinweis bei Soundsystem'));
+          var g3=tv.fh-BAR.h;h+=row(g3>=0.004?'ok':g3>=0?'warn':'bad','Soundbar-Höhe: Panel-Unterkante '+fm(tv.fh*100)+' cm, Soundbar '+fm(BAR.h*100)+' cm');}
+      }}
+    else h+='<i>Soundbar-Prüfung: für diese Größe nicht hinterlegt, Hinweise stehen bei „Soundsystem“.</i>';
+  }
+  if(h!==lastChk){lastChk=h;el.innerHTML=h;}}
+/* ---------- Lichtszenen ---------- */
+function btn(id,on){var b=$(id);if(b&&!b.disabled&&b.classList.contains('on')!==on)b.click();}
+function sld(id,v){var e=$(id);if(!e)return;e.value=v;try{e.dispatchEvent(new Event('input'));}catch(x){}}
+function scene(name,night,tv,sofa,nano,pc,kons,txt){
+  btn('nightB',night);btn('tvledB',tv>0);if(tv>0)sld('lmRT',tv);btn('sofaledB',sofa>0);if(sofa>0)sld('lmR',sofa);
+  btn('ledOn',nano>0);if(nano>0)sld('lmRN',nano);btn('pcledB',pc);btn('konsledB',kons);
+  $('scInfo').textContent=name+': '+txt;}
+$('scFilm').onclick=function(){scene('Film',true,25,15,0,false,false,'Deckenlicht aus, TV-LED 25 %, Sofa-Licht 15 %, Rest aus (Farbwärme wird im Modell nicht dargestellt)');};
+$('scZock').onclick=function(){scene('Zocken',true,35,0,30,true,false,'Deckenlicht aus, TV-LED 35 %, Nanoleaf und Schreibtischlicht an, Sofa-Licht aus');};
+$('scKons').onclick=function(){scene('Konsolenabend',true,35,0,30,true,true,'wie Zocken, dazu das Konsolen-Licht (nur wenn die Konsolen eingeblendet sind)');};
+$('scBes').onclick=function(){scene('Besuch',false,20,20,50,false,false,'Deckenlicht an, TV-LED 20 %, Sofa-Licht 20 %, Nanoleaf an');};
+$('scPutz').onclick=function(){scene('Putzen',false,0,0,0,false,false,'Deckenlicht an, alle LEDs aus (neutralweißes Licht wird nicht dargestellt)');};
+$('scAus').onclick=function(){scene('Alles aus',true,0,0,0,false,false,'Deckenlicht, alle LEDs und das Schreibtischlicht aus');btn('picB',false);};
+ui();recalc();chk();
+setInterval(function(){chk();dayUpdate();var s=curScr();if(rfSeat>=0&&s&&ov&&ov.parent!==s)recalc();},500);
+['hTv','tv85B','tv75B','tvHB','tvSB','tvSHB','tvSLB','tvSGB','wmOff','wmOn','sbBB','sbTT','hSide'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){setTimeout(function(){chk();recalc();},120);});});
+})();
 resize();loop();
 })();
 </script>
