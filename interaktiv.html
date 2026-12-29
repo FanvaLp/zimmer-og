@@ -582,8 +582,8 @@ var SBT={W:1.784,D:0.372,H:0.549,X0:0},DZT=0.549-0.38;SBT.X0=SB0+(SBW-SBT.W)/2; 
     var e=document.getElementById('ksB');if(e)e.onclick=ksToggle;e=document.getElementById('ksOn');if(e)e.onclick=function(){ksTo(true);};e=document.getElementById('ksOff');if(e)e.onclick=function(){ksTo(false);};ksVis();
   })();
 })();
-cat='sideboardLeg';var SBL=0.10;   // IKEA STUBBARP Bein, schwarzbraun, 10 cm (verstellbar bis 11 cm); 180 cm breite Bank: 8 Beine
-(function(){var LC=0x2a2119,lw=0.044,xs=[SB0+0.05,SB0+SBW/3-0.02,SB0+SBW*2/3+0.02,SB0+SBW-0.05],ys=[0.05,SBD-0.07];xs.forEach(function(x){ys.forEach(function(y){box(x-lw/2,y-lw/2,0,x+lw/2,y+lw/2,SBL,LC);});});room.children.forEach(function(o){if(o.userData&&o.userData.cat==='sideboardLeg')o.visible=false;});})();
+cat='sideboardLeg';var SBL=0.10;   // IKEA STUBBARP Bein: 4,4 × 4,4 cm vierkant, Massivholz schwarzbraun, 10 cm (bis 11 cm) mit verstellbarem Fuß; 180 cm breite Bank: 8 Beine
+(function(){var LC=0x33261b,lw=0.044,xs=[SB0+0.05,SB0+SBW/3-0.02,SB0+SBW*2/3+0.02,SB0+SBW-0.05],ys=[0.05,SBD-0.07];xs.forEach(function(x){ys.forEach(function(y){box(x-0.016,y-0.016,0,x+0.016,y+0.016,0.012,0x151515);box(x-lw/2,y-lw/2,0.012,x+lw/2,y+lw/2,SBL,LC);});});room.children.forEach(function(o){if(o.userData&&o.userData.cat==='sideboardLeg')o.visible=false;});})();
 cat='sideboardT';
 // Sideboard-Alternative IKEA TONSTAD (178,4 x 37,2 x 54,9 cm, Eichenfurnier, zwei Schiebetüren), mittig unter dem Fernseher
 box(SBT.X0,0,0,SBT.X0+SBT.W,SBT.D,SBT.H,0xdcbc88);room.children[room.children.length-2].material=new THREE.MeshLambertMaterial({map:woodTex(true),color:0xdcbc88});   // Eichenfurnier mit klarem Lack (naturfarben)
